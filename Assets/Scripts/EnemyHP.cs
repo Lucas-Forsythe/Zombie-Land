@@ -22,7 +22,7 @@ public class EnemyHP : MonoBehaviour
     void Start()
     {
         currentHP = maxHP;
-        
+
         enemyRenderer = GetComponentInChildren<Renderer>();
 
         if (enemyRenderer != null)
@@ -43,6 +43,7 @@ public class EnemyHP : MonoBehaviour
         if (isDead) return;
 
         currentHP -= damageAmount;
+        Debug.Log($"{name} took {damageAmount} damage. HP: {currentHP}");
 
         if (enemyRenderer != null)
         {
@@ -61,7 +62,7 @@ public class EnemyHP : MonoBehaviour
     private System.Collections.IEnumerator FlashRed()
     {
 
-        enemyRenderer.material.color = Color.red * 3f;
+        enemyRenderer.material.color = Color.red;
         
 
         yield return new WaitForSeconds(flashDuration);

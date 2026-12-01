@@ -419,7 +419,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHP
   maxHP: 100
-  flashDuration: 0.1
+  flashDuration: 0.2
 --- !u!65 &2259768724287527270
 BoxCollider:
   m_ObjectHideFlags: 0
