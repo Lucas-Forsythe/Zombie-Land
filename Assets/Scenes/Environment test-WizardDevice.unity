@@ -326,9 +326,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 727057754260630807, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+      propertyPath: m_DefaultControlScheme
+      value: Keyboard&Controller
+      objectReference: {fileID: 0}
     - target: {fileID: 1007174861734244864, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 4188794778656799810, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+      propertyPath: m_Enabled
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5907720802001510382, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
       propertyPath: m_LocalPosition.x
@@ -382,10 +390,17 @@ PrefabInstance:
       propertyPath: shockwaveForce
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 7694822040644364570, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+      propertyPath: knifeAnimator
+      value: 
+      objectReference: {fileID: 462235464}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1007174861734244864, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 531441801}
   m_SourcePrefab: {fileID: 100100000, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
 --- !u!1 &395205715
 GameObject:
@@ -437,6 +452,44 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
   pausedText: {fileID: 1245459219}
+--- !u!95 &462235464 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 2133823313399120482, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+  m_PrefabInstance: {fileID: 284359969}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &531441787 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1007174861734244864, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+  m_PrefabInstance: {fileID: 284359969}
+  m_PrefabAsset: {fileID: 0}
+--- !u!120 &531441791 stripped
+LineRenderer:
+  m_CorrespondingSourceObject: {fileID: 6002800804142375948, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+  m_PrefabInstance: {fileID: 284359969}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &531441801
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531441787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d05b4d5a459c6447a2c845064329f11, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AssaultRifle
+  gunDamage: 15
+  fireRate: 0.1
+  gunRange: 100
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  barrelTip: {fileID: 1838492349}
+  laserTracer: {fileID: 531441791}
+  laserDuration: 0.05
+  bulletPrefab: {fileID: 6152012165266093810, guid: ec0581e8aa214204b9f01884e77f846c, type: 3}
+  bulletSpeed: 50
 --- !u!1001 &877922286
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1337,6 +1390,11 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!4 &1838492349 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3995122967429188917, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+  m_PrefabInstance: {fileID: 284359969}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2112309476309153916
 PrefabInstance:
   m_ObjectHideFlags: 0
