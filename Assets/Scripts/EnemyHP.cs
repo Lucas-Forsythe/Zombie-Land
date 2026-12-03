@@ -43,6 +43,7 @@ public class EnemyHP : MonoBehaviour
         if (isDead) return;
 
         currentHP -= damageAmount;
+        Debug.Log($"{name} took {damageAmount} damage. HP: {currentHP}");
 
         if (enemyRenderer != null)
         {
