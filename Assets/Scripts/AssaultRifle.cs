@@ -46,6 +46,10 @@ public class AssaultRifle : MonoBehaviour
     // Speed applied to the spawned bullet rigidbody.
     public float bulletSpeed = 50f;
 
+    [Header("Gun Audio")]
+    public AudioSource gunAudioSource;
+    public AudioClip gunShotSound;
+
     // Update is called once per frame.
     private void Update()
     {
@@ -70,67 +74,58 @@ public class AssaultRifle : MonoBehaviour
     // Handles spawning visuals, raycasting, and dealing damage.
     void Shoot()
     {
-        // Spawns the bullet prefab at the barrel tip.
-        GameObject bullet = Instantiate(bulletPrefab, barrelTip.position, barrelTip.rotation);
-
-        // Grabs the Rigidbody from the spawned bullet.
-        Rigidbody bulletRb = bullet.GetComponent<Rigidbody>();
-
-        // Checks if the Rigidbody exists.
-        if (bulletRb != null)
+        if (bulletPrefab == null || barrelTip == null)
         {
-            // Launches the bullet forward.
-            bulletRb.linearVelocity = barrelTip.forward * bulletSpeed;
+            Debug.LogWarning("Assign Bullet Prefab and Barrel Tip.");
+            return;
         }
 
-        // Starts the coroutine to flash the LineRenderer.
-        StartCoroutine(RenderTracer());
-
-        // Variable to hold hit information.
-        RaycastHit hit;
-
-        // Places the bullet trail starting point at the tip of the barrel.
-        laserTracer.SetPosition(0, barrelTip.position);
-
-        // Performs the raycast calculation filtered by the enemy layer.
-        if (Physics.Raycast(barrelTip.position, barrelTip.forward, out hit, gunRange, enemyLayer))
+        // Plays the gunshot sound.
+        if (gunAudioSource != null && gunShotSound != null)
         {
-            // Logs the name of the enemy hit.
-            Debug.Log("Assault Rifle hit " + hit.collider.name);
+            gunAudioSource.PlayOneShot(gunShotSound);
+        }
 
-            // Looks for the EnemyHP component on the target or its parent.
-            EnemyHP targetHP = hit.collider.GetComponentInParent<EnemyHP>();
+        GameObject bullet = Instantiate(
+            bulletPrefab,
+            barrelTip.position,
+            barrelTip.rotation
+        );
 
-            // Checks if EnemyHP was found.
-            if (targetHP != null)
-            {
-                // Applies damage to the enemy.
-                targetHP.TakeDamage(gunDamage);
-            }
+        // Uses the damage value from this gun.
+        Bullet bulletScript = bullet.GetComponent<Bullet>();
 
-            // Ends the bullet trail at the impact point.
-            laserTracer.SetPosition(1, hit.point);
+        if (bulletScript != null)
+        {
+            bulletScript.damage = gunDamage;
+        }
+
+        Rigidbody bulletRb = bullet.GetComponent<Rigidbody>();
+
+        if (bulletRb != null)
+        {
+            bulletRb.linearVelocity = barrelTip.forward * bulletSpeed;
         }
         else
         {
-            // Calculates a point straight ahead at max range.
-            Vector3 missPoint = barrelTip.position + (barrelTip.forward * gunRange);
-
-            // Extends the tracer to the max distance.
-            laserTracer.SetPosition(1, missPoint);
+            Debug.LogError("The bullet prefab needs a Rigidbody on its main object.");
+            Destroy(bullet);
         }
-    }
 
-    // Handles turning the tracer line on and off.
-    System.Collections.IEnumerator RenderTracer()
-    {
-        // Turns the visual line on.
-        laserTracer.enabled = true;
 
-        // Waits for the set duration.
-        yield return new WaitForSeconds(laserDuration);
 
-        // Turns the visual line off.
-        laserTracer.enabled = false;
+        // Handles turning the tracer line on and off.
+        System.Collections.IEnumerator RenderTracer()
+        {
+            // Turns the visual line on.
+            laserTracer.enabled = true;
+
+            // Waits for the set duration.
+            yield return new WaitForSeconds(laserDuration);
+
+            // Turns the visual line off.
+            laserTracer.enabled = false;
+        }
+
     }
 }
