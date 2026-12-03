@@ -247,8 +247,7 @@ MonoBehaviour:
   enemyLayers:
     serializedVersion: 2
     m_Bits: 64
-  knifeAnimator: {fileID: 6331006205560047459}
-  knifeAnimator: {fileID: 2133823313399120482}
+  knifeAnimator: {fileID: 0}
   isknifeEquipped: 1
   attackCooldown: 0.5
 --- !u!114 &4188794778656799810
@@ -1340,7 +1339,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8654335814169637241}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1517,7 +1516,6 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 330134791260072088, guid: 98a5a35cdc32b464cb4e64c515686a04, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6331006205560047459}
       addedObject: {fileID: 2133823313399120482}
   m_SourcePrefab: {fileID: 100100000, guid: 98a5a35cdc32b464cb4e64c515686a04, type: 3}
 --- !u!1 &2838417005766049919 stripped
@@ -1525,7 +1523,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 330134791260072088, guid: 98a5a35cdc32b464cb4e64c515686a04, type: 3}
   m_PrefabInstance: {fileID: 2589792907545340135}
   m_PrefabAsset: {fileID: 0}
---- !u!95 &6331006205560047459
 --- !u!95 &2133823313399120482
 Animator:
   serializedVersion: 7
