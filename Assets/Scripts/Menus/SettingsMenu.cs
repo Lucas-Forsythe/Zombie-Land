@@ -31,7 +31,7 @@ public class SettingsMenu : MonoBehaviour
     {
         Settings.Volume = volumeSlider.value;
 
-        audioMixer.SetFloat("Volume", Mathf.Log10(Settings.Volume) * 20f);
+        audioMixer.SetFloat("Volume", Mathf.Log10(Mathf.Max(Settings.Volume, 0.0001f)) * 20f);
 
         Settings.SprintMode = (PlayerMovement.SprintMode)sprintModeDropdown.value;
     }

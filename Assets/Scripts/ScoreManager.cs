@@ -47,4 +47,9 @@ public class ScoreManager : MonoBehaviour
         Score = 0;
         UpdateScoreText();
     }
+
+    public static void ClearScore()
+    {
+        Score = 0;
+    }
 }

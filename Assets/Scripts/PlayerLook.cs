@@ -4,17 +4,22 @@ using UnityEngine.InputSystem;
 public class PlayerLook : MonoBehaviour
 {
     [Header("Mouse Settings")]
-    [SerializeField] public float mouseSensitivity = 200f;
+    [SerializeField] public float mouseSensitivity = 0.15f;
 
     [Header("Controller Settings")]
-    [SerializeField] public float controllerSensitivity = 100f;
+    [SerializeField] public float controllerSensitivity = 150f;
 
     public Transform cam;
 
+    private UnityEngine.InputSystem.PlayerInput playerInput;
+    private InputAction lookAction;
     private float xRotation = 0f;
-    private Vector2 lookInput;
 
-    private bool usingController = false;
+    void Awake()
+    {
+        playerInput = GetComponent<UnityEngine.InputSystem.PlayerInput>();
+        lookAction = playerInput.actions["Look"];
+    }
 
     void Start()
     {
@@ -24,51 +29,29 @@ public class PlayerLook : MonoBehaviour
 
     void Update()
     {
-        HandleMouseAndControllerLook();
-    }
+        if (Time.timeScale == 0f) return;
 
-    public void OnLook(InputValue value)
-    {
-        lookInput = value.Get<Vector2>();
+        Vector2 look = lookAction.ReadValue<Vector2>();
+        if (look == Vector2.zero) return;
 
-        // Check which device is currently providing the input
-        if (Gamepad.current != null &&
-            Gamepad.current.rightStick.ReadValue().magnitude > 0.1f)
-        {
-            usingController = true;
-        }
-        else if (Mouse.current != null &&
-                 Mouse.current.delta.ReadValue().magnitude > 0.1f)
-        {
-            usingController = false;
-        }
-    }
+        bool usingController = lookAction.activeControl != null &&
+                               lookAction.activeControl.device is Gamepad;
 
-    void HandleMouseAndControllerLook()
-    {
-        float sensitivity;
+        float yaw, pitch;
 
         if (usingController)
         {
-            sensitivity = controllerSensitivity;
+            yaw = look.x * controllerSensitivity * Time.deltaTime;
+            pitch = look.y * controllerSensitivity * Time.deltaTime;
         }
         else
         {
-            sensitivity = mouseSensitivity;
+            yaw = look.x * mouseSensitivity;
+            pitch = look.y * mouseSensitivity;
         }
 
-        float mouseX = lookInput.x * sensitivity * Time.deltaTime;
-        float mouseY = lookInput.y * sensitivity * Time.deltaTime;
-
-        xRotation -= mouseY;
-
-        xRotation = Mathf.Clamp(xRotation, -90f, 90f);
-
+        xRotation = Mathf.Clamp(xRotation - pitch, -90f, 90f);
         cam.localRotation = Quaternion.Euler(xRotation, 0f, 0f);
-
-        transform.Rotate(Vector3.up * mouseX);
-
-        // Clear the input after using it
-        lookInput = Vector2.zero;
+        transform.Rotate(Vector3.up * yaw);
     }
 }
