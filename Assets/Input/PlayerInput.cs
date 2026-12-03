@@ -161,6 +161,46 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""EquipAR"",
+                    ""type"": ""Button"",
+                    ""id"": ""b2115882-254e-4d53-b7c4-b123d64fbd58"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""EquipRevolver"",
+                    ""type"": ""Button"",
+                    ""id"": ""682191c2-5517-4f41-b1fe-1c093857deaa"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""EquipKnife"",
+                    ""type"": ""Button"",
+                    ""id"": ""92e17c19-ffc2-46d9-984c-d19e7cfd0f7b"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                },
+                {
+                    ""name"": ""EquipHeavy"",
+                    ""type"": ""Button"",
+                    ""id"": ""0fbd013d-1b4a-40a2-ae24-70ef52c3203e"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -405,6 +445,94 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
                     ""action"": ""Pause"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ad1b8b8e-c177-4bd3-b669-d114be2745c8"",
+                    ""path"": ""<Keyboard>/upArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EquipAR"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""78de858f-10aa-40bb-af7e-f64a6dd94538"",
+                    ""path"": ""<Gamepad>/dpad/up"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EquipAR"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""ac9b703f-600c-46a1-b1ec-e5ff5dce8c0f"",
+                    ""path"": ""<Keyboard>/leftArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EquipRevolver"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f153a1d9-ab10-4d14-b907-a7cfd25dbc5a"",
+                    ""path"": ""<Gamepad>/dpad/left"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EquipRevolver"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""cefd547e-999e-4250-bb9a-e8c1a4480117"",
+                    ""path"": ""<Keyboard>/rightArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EquipKnife"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5724f61e-4651-4bf0-9cfe-c789973f4926"",
+                    ""path"": ""<Gamepad>/dpad/right"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EquipKnife"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f1f98783-8fa4-44f8-bcfe-116f259d45ac"",
+                    ""path"": ""<Keyboard>/downArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EquipHeavy"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c616a172-ac0d-4bcc-b7f2-d3148d282bfa"",
+                    ""path"": ""<Gamepad>/dpad/down"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""EquipHeavy"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -447,6 +575,10 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         m_OnFoot_Melee = m_OnFoot.FindAction("Melee", throwIfNotFound: true);
         m_OnFoot_Shoot = m_OnFoot.FindAction("Shoot", throwIfNotFound: true);
         m_OnFoot_Pause = m_OnFoot.FindAction("Pause", throwIfNotFound: true);
+        m_OnFoot_EquipAR = m_OnFoot.FindAction("EquipAR", throwIfNotFound: true);
+        m_OnFoot_EquipRevolver = m_OnFoot.FindAction("EquipRevolver", throwIfNotFound: true);
+        m_OnFoot_EquipKnife = m_OnFoot.FindAction("EquipKnife", throwIfNotFound: true);
+        m_OnFoot_EquipHeavy = m_OnFoot.FindAction("EquipHeavy", throwIfNotFound: true);
     }
 
     ~@PlayerInput()
@@ -534,6 +666,10 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
     private readonly InputAction m_OnFoot_Melee;
     private readonly InputAction m_OnFoot_Shoot;
     private readonly InputAction m_OnFoot_Pause;
+    private readonly InputAction m_OnFoot_EquipAR;
+    private readonly InputAction m_OnFoot_EquipRevolver;
+    private readonly InputAction m_OnFoot_EquipKnife;
+    private readonly InputAction m_OnFoot_EquipHeavy;
     /// <summary>
     /// Provides access to input actions defined in input action map "OnFoot".
     /// </summary>
@@ -573,6 +709,22 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "OnFoot/Pause".
         /// </summary>
         public InputAction @Pause => m_Wrapper.m_OnFoot_Pause;
+        /// <summary>
+        /// Provides access to the underlying input action "OnFoot/EquipAR".
+        /// </summary>
+        public InputAction @EquipAR => m_Wrapper.m_OnFoot_EquipAR;
+        /// <summary>
+        /// Provides access to the underlying input action "OnFoot/EquipRevolver".
+        /// </summary>
+        public InputAction @EquipRevolver => m_Wrapper.m_OnFoot_EquipRevolver;
+        /// <summary>
+        /// Provides access to the underlying input action "OnFoot/EquipKnife".
+        /// </summary>
+        public InputAction @EquipKnife => m_Wrapper.m_OnFoot_EquipKnife;
+        /// <summary>
+        /// Provides access to the underlying input action "OnFoot/EquipHeavy".
+        /// </summary>
+        public InputAction @EquipHeavy => m_Wrapper.m_OnFoot_EquipHeavy;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -620,6 +772,18 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @Pause.started += instance.OnPause;
             @Pause.performed += instance.OnPause;
             @Pause.canceled += instance.OnPause;
+            @EquipAR.started += instance.OnEquipAR;
+            @EquipAR.performed += instance.OnEquipAR;
+            @EquipAR.canceled += instance.OnEquipAR;
+            @EquipRevolver.started += instance.OnEquipRevolver;
+            @EquipRevolver.performed += instance.OnEquipRevolver;
+            @EquipRevolver.canceled += instance.OnEquipRevolver;
+            @EquipKnife.started += instance.OnEquipKnife;
+            @EquipKnife.performed += instance.OnEquipKnife;
+            @EquipKnife.canceled += instance.OnEquipKnife;
+            @EquipHeavy.started += instance.OnEquipHeavy;
+            @EquipHeavy.performed += instance.OnEquipHeavy;
+            @EquipHeavy.canceled += instance.OnEquipHeavy;
         }
 
         /// <summary>
@@ -652,6 +816,18 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
             @Pause.started -= instance.OnPause;
             @Pause.performed -= instance.OnPause;
             @Pause.canceled -= instance.OnPause;
+            @EquipAR.started -= instance.OnEquipAR;
+            @EquipAR.performed -= instance.OnEquipAR;
+            @EquipAR.canceled -= instance.OnEquipAR;
+            @EquipRevolver.started -= instance.OnEquipRevolver;
+            @EquipRevolver.performed -= instance.OnEquipRevolver;
+            @EquipRevolver.canceled -= instance.OnEquipRevolver;
+            @EquipKnife.started -= instance.OnEquipKnife;
+            @EquipKnife.performed -= instance.OnEquipKnife;
+            @EquipKnife.canceled -= instance.OnEquipKnife;
+            @EquipHeavy.started -= instance.OnEquipHeavy;
+            @EquipHeavy.performed -= instance.OnEquipHeavy;
+            @EquipHeavy.canceled -= instance.OnEquipHeavy;
         }
 
         /// <summary>
@@ -767,5 +943,33 @@ public partial class @PlayerInput: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnPause(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "EquipAR" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnEquipAR(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "EquipRevolver" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnEquipRevolver(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "EquipKnife" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnEquipKnife(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "EquipHeavy" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnEquipHeavy(InputAction.CallbackContext context);
     }
 }

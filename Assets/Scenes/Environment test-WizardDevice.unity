@@ -336,7 +336,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4188794778656799810, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5907720802001510382, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
       propertyPath: m_LocalPosition.x
@@ -396,11 +396,17 @@ PrefabInstance:
       objectReference: {fileID: 462235464}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 9053452438995575309, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+      insertIndex: 0
+      addedObject: {fileID: 720802763}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 1007174861734244864, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 531441801}
+    - targetCorrespondingSourceObject: {fileID: 1007174861734244864, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 531441814}
   m_SourcePrefab: {fileID: 100100000, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
 --- !u!1 &395205715
 GameObject:
@@ -474,7 +480,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 531441787}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d05b4d5a459c6447a2c845064329f11, type: 3}
   m_Name: 
@@ -490,6 +496,114 @@ MonoBehaviour:
   laserDuration: 0.05
   bulletPrefab: {fileID: 6152012165266093810, guid: ec0581e8aa214204b9f01884e77f846c, type: 3}
   bulletSpeed: 50
+--- !u!114 &531441805 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4188794778656799810, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+  m_PrefabInstance: {fileID: 284359969}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531441787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a419cde73c3ddc94087a8ee6309f27eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Revolver
+--- !u!114 &531441806 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7694822040644364570, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+  m_PrefabInstance: {fileID: 284359969}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531441787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be799e651bd332c46b3d505019bb40b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Melee
+--- !u!114 &531441814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 531441787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cb67ae40e9451a4f8b24fb4e43d9e90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponSwitch
+  revolverScript: {fileID: 531441805}
+  assaultRifleScript: {fileID: 531441801}
+  meleeScript: {fileID: 531441806}
+  heavyWeaponScript: {fileID: 1334111945}
+  revolverObject: {fileID: 913416839}
+  assaultRifleObject: {fileID: 720802764}
+  knifeObject: {fileID: 1510869046}
+--- !u!1001 &720802762
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 19130987}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: e00b27b8d9c47264ab84203ddf941b2c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.2733
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e00b27b8d9c47264ab84203ddf941b2c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.2750001
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e00b27b8d9c47264ab84203ddf941b2c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.42119998
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e00b27b8d9c47264ab84203ddf941b2c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e00b27b8d9c47264ab84203ddf941b2c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e00b27b8d9c47264ab84203ddf941b2c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e00b27b8d9c47264ab84203ddf941b2c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e00b27b8d9c47264ab84203ddf941b2c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e00b27b8d9c47264ab84203ddf941b2c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e00b27b8d9c47264ab84203ddf941b2c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e00b27b8d9c47264ab84203ddf941b2c, type: 3}
+      propertyPath: m_Name
+      value: Weapon_02
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: e00b27b8d9c47264ab84203ddf941b2c, type: 3}
+--- !u!4 &720802763 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e00b27b8d9c47264ab84203ddf941b2c, type: 3}
+  m_PrefabInstance: {fileID: 720802762}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &720802764 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e00b27b8d9c47264ab84203ddf941b2c, type: 3}
+  m_PrefabInstance: {fileID: 720802762}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &877922286
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -547,6 +661,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 97d3c882339e5d746b34b9db0a6440b5, type: 3}
+--- !u!1 &913416839 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2952781082185690018, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+  m_PrefabInstance: {fileID: 284359969}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1213849283
 GameObject:
   m_ObjectHideFlags: 0
@@ -1002,6 +1121,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1334111945 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7612367276750529920, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+  m_PrefabInstance: {fileID: 284359969}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3b6d1af6d421194499b6afb81de53b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HeavyWeapon
 --- !u!1 &1352312601
 GameObject:
   m_ObjectHideFlags: 0
@@ -1229,6 +1359,11 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &1510869046 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2838417005766049919, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+  m_PrefabInstance: {fileID: 284359969}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1596695242
 PrefabInstance:
   m_ObjectHideFlags: 0
