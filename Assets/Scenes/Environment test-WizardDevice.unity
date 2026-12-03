@@ -458,8 +458,10 @@ MonoBehaviour:
   barrelTip: {fileID: 1838492349}
   laserTracer: {fileID: 531441791}
   laserDuration: 0.05
-  bulletPrefab: {fileID: 6152012165266093810, guid: ec0581e8aa214204b9f01884e77f846c, type: 3}
+  bulletPrefab: {fileID: 9020352500859521221, guid: 8ee384df7c42e3343a478e4cb7513fda, type: 3}
   bulletSpeed: 50
+  gunAudioSource: {fileID: 284359970}
+  gunShotSound: {fileID: 8300000, guid: 1cb1181674ea0f74183b9a5a295a2aed, type: 3}
 --- !u!114 &531441805 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4188794778656799810, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
