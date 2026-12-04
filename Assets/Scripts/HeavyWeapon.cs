@@ -52,14 +52,14 @@ public class HeavyWeapon : MonoBehaviour
 
         foreach (Collider enemy in hitEnemies)
         {
-            EnemyHP enemyHealth = enemy.GetComponent<EnemyHP>();
+            EnemyHP enemyHealth = enemy.GetComponentInParent<EnemyHP>();
             if (enemyHealth != null)
             {
                 enemyHealth.TakeDamage(attackDamage);
                 Debug.Log("The Sledge Hammer hit the enemy!");
             }
 
-            NavMeshAgent agent = enemy.GetComponent<NavMeshAgent>();
+            NavMeshAgent agent = enemy.GetComponentInParent<NavMeshAgent>();
             if (agent != null)
             {
                 Vector3 knockbackDirection = (enemy.transform.position - transform.position).normalized;

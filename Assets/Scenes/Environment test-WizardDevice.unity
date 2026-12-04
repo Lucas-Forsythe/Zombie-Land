@@ -335,7 +335,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6691248134864754019, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
       propertyPath: mouseSensitivity
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6691248134864754019, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
       propertyPath: controllerSensitivity
