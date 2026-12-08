@@ -88,7 +88,7 @@ public class Melee : MonoBehaviour // <-- MonoBehavior is necessary for the scri
             Debug.Log("You stabbed" + enemy.name);
 
             //Looking for attached EnemyHP Script component on the enemy that is hit.
-            EnemyHP targetHP = enemy.GetComponent<EnemyHP>();
+            EnemyHP targetHP = enemy.GetComponentInParent<EnemyHP>();
 
             // Inflict knife damage if the script exists on the enemy.
             if (targetHP != null)

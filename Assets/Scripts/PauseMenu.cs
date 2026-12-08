@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,21 +10,19 @@ public class PauseMenu : MonoBehaviour
     {
         pausedText.SetActive(false);
     }
+    void OnPause()
+            {
+                isPaused = !isPaused;
 
-    void Update()
-    {
-        if (Keyboard.current != null &&
-            Keyboard.current.escapeKey.wasPressedThisFrame)
-        {
-            isPaused = !isPaused;
-
-            pausedText.SetActive(isPaused);
-            Time.timeScale = isPaused ? 0f : 1f;
-        }
-    }
-
-    void OnDestroy()
-    {
-        Time.timeScale = 1f;
-    }
+                if (isPaused)
+                {
+                    pausedText.SetActive(isPaused);
+                    Time.timeScale = 0f;
+                }
+                else
+                {
+                    pausedText.SetActive(isPaused);
+                    Time.timeScale = 1f;
+                }
+            }
 }

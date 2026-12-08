@@ -6,6 +6,7 @@ public class GameMenu : MonoBehaviour
 
     public void LoadGameScene()
     {
+        ScoreManager.ClearScore();
         SceneManager.LoadScene(GameSceneName);
     }
 

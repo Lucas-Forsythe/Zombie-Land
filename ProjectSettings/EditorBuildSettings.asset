@@ -17,5 +17,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Environment test-WizardDevice.unity
     guid: 712b3393d686a244a8b29cc8008247bb
+  - enabled: 1
+    path: Assets/Scenes/End.unity
+    guid: e76a19861b7401243906fef5fd6f7211
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
