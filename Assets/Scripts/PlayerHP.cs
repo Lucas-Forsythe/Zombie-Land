@@ -28,6 +28,7 @@ public class PlayerHP : MonoBehaviour
     [Header("Damage Audio")]
     public AudioSource playerAudioSource;
     public AudioClip hurtSound;
+    public float soundVolume = 2f;
 
     [Header("Health UI")]
     public Slider healthBar;
@@ -59,7 +60,7 @@ public class PlayerHP : MonoBehaviour
         // Plays when the player takes damage.
         if (playerAudioSource != null && hurtSound != null)
         {
-            playerAudioSource.PlayOneShot(hurtSound);
+            playerAudioSource.PlayOneShot(hurtSound, soundVolume);
         }
 
         Debug.Log("Player took damage! Current HP: " + currentHP);

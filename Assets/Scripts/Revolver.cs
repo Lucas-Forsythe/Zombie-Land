@@ -44,6 +44,8 @@ public class Revolver : MonoBehaviour
     [Header("Gun Audio")]
     public AudioSource gunAudioSource;
     public AudioClip gunShotSound;
+    [Range(0f, 1f)]
+    public float soundVolume = 2f;
 
     private void Update()
     {
@@ -77,7 +79,7 @@ public class Revolver : MonoBehaviour
         // Plays the gunshot sound.
         if (gunAudioSource != null && gunShotSound != null)
         {
-            gunAudioSource.PlayOneShot(gunShotSound);
+            gunAudioSource.PlayOneShot(gunShotSound, soundVolume);
         }
 
         GameObject bullet = Instantiate(

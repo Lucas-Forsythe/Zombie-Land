@@ -442,6 +442,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 3988348496702546054, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+      propertyPath: Loop
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3988348496702546054, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+      propertyPath: m_Volume
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3988348496702546054, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4188794778656799810, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
       propertyPath: gunDamage
       value: 25
@@ -511,9 +523,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 183614438}
     - target: {fileID: 7332313813474223772, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+      propertyPath: hurtSound
+      value: 
+      objectReference: {fileID: 8300000, guid: b029316e70d6b8d49965f0f7f2e47f77, type: 3}
+    - target: {fileID: 7332313813474223772, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
       propertyPath: cameraTransform
       value: 
       objectReference: {fileID: 19130987}
+    - target: {fileID: 7332313813474223772, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+      propertyPath: playerAudioSource
+      value: 
+      objectReference: {fileID: 284359970}
     - target: {fileID: 7612367276750529920, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
       propertyPath: attackDamage
       value: 50
@@ -523,6 +543,10 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 7694822040644364570, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+      propertyPath: knifeSound
+      value: 
+      objectReference: {fileID: 8300000, guid: d5123c753bafff94bb26afca02229816, type: 3}
+    - target: {fileID: 7694822040644364570, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
       propertyPath: attackDamage
       value: 30
       objectReference: {fileID: 0}
@@ -530,6 +554,10 @@ PrefabInstance:
       propertyPath: knifeAnimator
       value: 
       objectReference: {fileID: 462235464}
+    - target: {fileID: 7694822040644364570, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}
+      propertyPath: knifeAudioSource
+      value: 
+      objectReference: {fileID: 284359970}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -623,6 +651,7 @@ MonoBehaviour:
   bulletSpeed: 50
   gunAudioSource: {fileID: 284359970}
   gunShotSound: {fileID: 8300000, guid: 1cb1181674ea0f74183b9a5a295a2aed, type: 3}
+  soundVolume: 1
 --- !u!114 &531441805 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4188794778656799810, guid: 1343d54e2f002e34899be7d9a7b1eddb, type: 3}

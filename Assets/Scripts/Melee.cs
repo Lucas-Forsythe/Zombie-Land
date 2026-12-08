@@ -37,6 +37,12 @@ public class Melee : MonoBehaviour // <-- MonoBehavior is necessary for the scri
     // A variable to keep track of the exact timestamp of when they can swing next.
     private float nextAttackTime = 0f;
 
+    [Header("Gun Audio")]
+    public AudioSource knifeAudioSource;
+    public AudioClip knifeSound;
+    [Range(0f, 1f)]
+    public float soundVolume = 2f;
+
     void Start()
     {
 
@@ -77,6 +83,12 @@ public class Melee : MonoBehaviour // <-- MonoBehavior is necessary for the scri
         if (knifeAnimator != null)
         {
             knifeAnimator.SetTrigger("Swing");
+        }
+
+        // Plays the knife sound at the selected volume.
+        if (knifeAudioSource != null && knifeSound != null)
+        {
+            knifeAudioSource.PlayOneShot(knifeSound, soundVolume);
         }
 
         // Casts aa invisible sphere that detects enemies on the enemy layerf when contact is made.
