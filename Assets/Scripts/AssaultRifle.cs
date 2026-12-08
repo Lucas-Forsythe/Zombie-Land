@@ -115,17 +115,17 @@ public class AssaultRifle : MonoBehaviour
 
 
         // Handles turning the tracer line on and off.
-        System.Collections.IEnumerator RenderTracer()
-        {
-            // Turns the visual line on.
-            laserTracer.enabled = true;
+        //System.Collections.IEnumerator RenderTracer()
+        //{
+        //    // Turns the visual line on.
+        //    laserTracer.enabled = true;
 
-            // Waits for the set duration.
-            yield return new WaitForSeconds(laserDuration);
+        //    // Waits for the set duration.
+        //    yield return new WaitForSeconds(laserDuration);
 
-            // Turns the visual line off.
-            laserTracer.enabled = false;
-        }
+        //    // Turns the visual line off.
+        //    laserTracer.enabled = false;
+        //}
 
     }
 }
