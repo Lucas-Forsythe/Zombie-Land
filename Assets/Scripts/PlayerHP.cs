@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.InputSystem;
 using System.Collections;
+using UnityEngine.UI;
 
 public class PlayerHP : MonoBehaviour
 {
@@ -28,17 +29,32 @@ public class PlayerHP : MonoBehaviour
     public AudioSource playerAudioSource;
     public AudioClip hurtSound;
 
+    [Header("Health UI")]
+    public Slider healthBar;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         // PlayerHP health pool initializing on startup.
         currentHP = maxHP;
+
+        if (healthBar != null)
+        {
+            healthBar.minValue = 0;
+            healthBar.maxValue = maxHP;
+            healthBar.value = currentHP;
+        }
     }
 
     //Enemies will call this function when they hit the player.
     public void TakeDamage(int damageAmount)
     {
         currentHP -= damageAmount;
+
+        if (healthBar != null)
+        {
+            healthBar.value = currentHP;
+        }
 
         // Plays when the player takes damage.
         if (playerAudioSource != null && hurtSound != null)
